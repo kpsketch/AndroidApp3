@@ -18,6 +18,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import kotlin.math.roundToInt
+import android.content.Intent
 
 class MainActivity : AppCompatActivity(), SensorEventListener {
 
@@ -32,6 +33,8 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var updateLocationButton: Button
     private lateinit var saveParkingButton: Button
     private lateinit var clearParkingButton: Button
+
+    private lateinit var liveMapButton: Button
 
     // LocationManager is used to receive GPS/location updates
     private lateinit var locationManager: LocationManager
@@ -113,6 +116,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         updateLocationButton = findViewById(R.id.updateLocationButton)
         saveParkingButton = findViewById(R.id.saveParkingButton)
         clearParkingButton = findViewById(R.id.clearParkingButton)
+        liveMapButton = findViewById(R.id.liveMapButton)
 
         // Get the Android location service
         locationManager =
@@ -151,6 +155,13 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         clearParkingButton.setOnClickListener {
             clearParkingSpot()
         }
+
+        // Open the live map screen
+        liveMapButton.setOnClickListener {
+            val intent = Intent(this, LiveMapActivity::class.java)
+            startActivity(intent)
+        }
+
 
         // Check location permission when the app first opens
         checkLocationPermission()

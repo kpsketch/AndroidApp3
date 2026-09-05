@@ -1,33 +1,37 @@
-# AI Reflection – Assignment 5
+# AI Reflection - Assignment 6: ParkingPal
 
 ## 1. How Did You Use AI in This Assignment?
 
-I used ChatGPT as a tutor while creating my ParkingPal app. I used AI to help me understand how Android location services and device sensors work and to help with some of the Kotlin code.
+I used ChatGPT as a tutor while continuing the development of my ParkingPal app for Assignment 6. Since I already had the basic GPS and sensor functionality from the previous assignment, I used AI mainly to help me improve the app and add more useful features.
 
-I did not just copy everything without testing it. I added the code step by step, ran the app in the emulator, and made changes when something did not work as expected.
+One of the main features I worked on was a Live Map screen. I used AI to help me understand how to add MapLibre to the project and display the user's current location on the map. I also added markers for the current location and the saved parking location.
 
-One example was when I was testing the saved parking location. At first, changing the emulator location did not update the location in my app correctly. I used AI to understand the problem and changed the location code so the app could receive updated GPS locations instead of only depending on an old saved location.
+AI also helped me troubleshoot problems while developing the map. For example, sometimes the markers were working but were difficult to see because of the camera position or because information at the bottom of the screen covered part of the map. I made changes to the camera bounds and padding and tested the app again until both locations were visible.
 
-I also used AI to help understand how the accelerometer and magnetic field sensors can work together to calculate the phone's direction.
+I used AI as a guide, but I added the changes step by step and tested them in Android Studio instead of simply copying all the code at once.
+
 
 ## 2. How Did You Understand, Verify, and Adapt the Code?
 
-I verified the code by running the app in the Android emulator and testing each feature separately.
+I verified the new features by running ParkingPal in the Android emulator and testing different simulated GPS locations.
 
-First, I tested the location permission and current GPS location. Then I saved a parking spot and changed the emulator's GPS location to simulate walking away from my car. I checked that the saved parking location stayed the same while my current location changed.
+I first saved a parking location and then changed the emulator's current GPS location to represent walking away from the parked car. The app kept the saved parking location while updating my current location. It also calculated the distance between the two locations.
 
-I also verified the distance calculation. For example, after changing the simulated location, the app calculated that I was about 2.38 km away from the saved parking spot.
+I then tested the Live Map feature. I checked that the map opened correctly, displayed the current location, displayed the parked car location, and showed both locations on the same map when they were separated.
 
-One important improvement I made was changing the location handling so that the app could receive a fresh location instead of always using the last known location. I also added direction-to-car functionality using the phone's sensor data. This made the project more useful and helped me understand how GPS and sensors can work together.
+During testing, I found that the map camera did not always position the markers properly. I adapted the code by changing the map bounds and camera padding so both markers could remain visible without being hidden behind the information area at the bottom of the screen.
+
+I also fixed coding and layout problems as they appeared. I rebuilt and ran the project after making changes to make sure the application still worked correctly.
+
 
 ## 3. What Did You Learn or Get Better At Through This Work?
 
-This assignment helped me understand Android location services and sensors better. Before this assignment, I had not worked much with GPS location updates and calculating the distance between two locations.
+Assignment 6 helped me understand how an existing Android application can be improved instead of starting a completely new project.
 
-I learned how latitude and longitude can be saved and then compared with the current location. I also learned how the accelerometer and magnetic field sensors can be combined to determine the direction the phone is facing.
+I learned how to integrate a map into an Android app using MapLibre and how latitude and longitude values can be converted into positions on a map. I also learned how to add and update map markers and automatically adjust the camera so multiple locations can be displayed.
 
-Testing with the Android emulator was also useful. I learned how to change the emulator's GPS location and use it to test the app without physically travelling somewhere.
+I became more comfortable working with GPS updates, Android permissions, SharedPreferences, device sensor information, and multiple activities. I also learned more about activity lifecycle methods because the Live Map needs to start and stop location updates correctly when the user enters or leaves the screen.
 
-One thing that did not go smoothly was getting the updated GPS location at first. The app sometimes continued showing the previous location. Debugging that problem helped me understand the difference between using a last known location and requesting updated location information.
+The debugging process was also useful. Some problems were not actual build errors but visual problems, such as a marker being hidden or the map camera being positioned incorrectly. Testing these problems helped me understand that Android development requires checking both the code and the actual behaviour of the app.
 
-Overall, I feel more comfortable working with Android permissions, GPS, device sensors, SharedPreferences, and testing sensor-based features.
+Overall, Assignment 6 helped me become more comfortable adding a larger feature to an existing Android project, testing it, debugging problems, and improving the user experience.
